@@ -1,0 +1,37 @@
+.portfolio-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px;
+}
+
+.chart-and-form {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  /* Makes them responsive */
+  justify-content: space-between;
+}
+
+.chart-box {
+  flex: 1;
+  min-width: 300px;
+}
+
+.purchase-form {
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.purchase-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.purchase-history {
+  margin-top: 32px;
+}

@@ -1,1 +1,78 @@
-<p>login works!</p>
+<!-- Step 1: Welcome -->
+<div class="login-wrapper" *ngIf="step === 'select'" role="main">
+  <mat-card>
+    <h2>Welcome</h2>
+    <p>Are you a new user or existing user?</p>
+    <button mat-raised-button color="primary" (click)="nextStep('login')">Existing User</button>
+    <button mat-stroked-button color="accent" (click)="nextStep('signup')">New User</button>
+  </mat-card>
+</div>
+
+<!-- Step 2: Login -->
+<div class="login-wrapper" *ngIf="step === 'login'" role="main">
+  <mat-card>
+    <h2>Login</h2>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Username</mat-label>
+      <input matInput [(ngModel)]="username" required autocomplete="username" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Password</mat-label>
+      <input matInput type="password" [(ngModel)]="password" required autocomplete="current-password" />
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="login()" [disabled]="loading">
+      Login
+    </button>
+
+    <div class="loading" *ngIf="loading">
+      <mat-spinner diameter="24"></mat-spinner>
+    </div>
+
+    <a class="link" (click)="step = 'select'">← Back</a>
+
+    <div class="error" *ngIf="error">{{ error }}</div>
+  </mat-card>
+</div>
+
+<!-- Step 3: Signup -->
+<div class="login-wrapper" *ngIf="step === 'signup'" role="main">
+  <mat-card>
+    <h2>Create Account</h2>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Full Name</mat-label>
+      <input matInput [(ngModel)]="fullName" required />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Username</mat-label>
+      <input matInput [(ngModel)]="username" required autocomplete="username" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Password</mat-label>
+      <input matInput type="password" [(ngModel)]="password" required autocomplete="new-password" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Confirm Password</mat-label>
+      <input matInput type="password" [(ngModel)]="confirmPassword" required />
+    </mat-form-field>
+
+    <button mat-raised-button color="accent" (click)="signup()" [disabled]="loading">
+      Sign Up
+    </button>
+
+    <div class="loading" *ngIf="loading">
+      <mat-spinner diameter="24"></mat-spinner>
+    </div>
+
+    <a class="link" (click)="step = 'select'">← Back</a>
+
+    <div class="success" *ngIf="signupSuccess">Signup successful! Redirecting...</div>
+    <div class="error" *ngIf="error">{{ error }}</div>
+  </mat-card>
+</div>

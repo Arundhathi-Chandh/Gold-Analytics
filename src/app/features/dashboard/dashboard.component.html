@@ -1,1 +1,25 @@
-<p>dashboard works!</p>
+<div class="dashboard-wrapper">
+  <highcharts-chart *ngIf="chartOptions.series" [Highcharts]="Highcharts" [options]="chartOptions" class="chart">
+  </highcharts-chart>
+
+  <div class="summary-cards">
+    <mat-card class="card">
+      <h3>Latest Price</h3>
+      <p>{{ latestPrice | currency: 'INR' }}</p>
+    </mat-card>
+
+    <mat-card class="card">
+      <h3>Change in Last Month</h3>
+      <p [ngClass]="{'positive': priceChange >= 0, 'negative': priceChange < 0}">
+        {{ priceChange | number: '1.2-2' }} INR
+      </p>
+    </mat-card>
+
+    <mat-card class="card">
+      <h3>6-Month Trend</h3>
+      <p [ngClass]="{'positive': isTrendUp, 'negative': !isTrendUp}">
+        {{ isTrendUp ? 'Upward 📈' : 'Downward 📉' }}
+      </p>
+    </mat-card>
+  </div>
+</div>

@@ -1,1 +1,17 @@
+<mat-toolbar color="primary" class="main-toolbar" role="navigation">
+  <span class="logo">Gold Analytics</span>
+  <span class="spacer"></span>
+
+  <a mat-button class="toolbar-link" routerLink="/dashboard">Dashboard</a>
+  <a mat-button class="toolbar-link" routerLink="/portfolio">Portfolio</a>
+
+  <button *ngIf="auth.isLoggedIn()" mat-icon-button (click)="logout()" matTooltip="Logout">
+    <mat-icon>logout</mat-icon>
+  </button>
+
+  <a *ngIf="!auth.isLoggedIn()" mat-icon-button routerLink="/login" matTooltip="Login">
+    <mat-icon>account_circle</mat-icon>
+  </a>
+</mat-toolbar>
+
 <router-outlet></router-outlet>
