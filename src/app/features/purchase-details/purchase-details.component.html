@@ -1,0 +1,30 @@
+<mat-card class="details-card" *ngIf="purchase">
+  <mat-card-title>Purchase Details</mat-card-title>
+  <mat-card-content>
+    <div class="details-grid">
+      <div class="detail-item">
+        <strong>Date:</strong> {{ purchase.date }}
+      </div>
+      <div class="detail-item">
+        <strong>Time:</strong> {{ purchase.time }}
+      </div>
+      <div class="detail-item">
+        <strong>Carat:</strong> {{ purchase.carat }}
+      </div>
+      <div class="detail-item">
+        <strong>Grams:</strong> {{ purchase.grams }} g
+      </div>
+      <div class="detail-item">
+        <strong>Price/Gram:</strong> ₹{{ purchase.pricePerGram }}
+      </div>
+      <div class="detail-item">
+        <strong>Total Paid:</strong> ₹{{ purchase.totalPrice }}
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>
+<div style="text-align: center; margin-top: 20px;">
+  <button mat-raised-button color="primary" (click)="goBack()">
+    Back to Portfolio
+  </button>
+</div>

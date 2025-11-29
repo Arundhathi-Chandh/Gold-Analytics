@@ -1,0 +1,68 @@
+.login-wrapper {
+  max-width: 420px;
+  margin: 60px auto;
+  color: #f0f0f0;
+  animation: fadeIn 0.5s ease;
+
+  mat-card {
+    padding: 30px;
+    background-color: #1e1e1e;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    mat-form-field {
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .link {
+      display: block;
+      margin-top: 16px;
+      color: #ffd700;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .error {
+      color: red;
+      margin-top: 14px;
+      font-size: 14px;
+    }
+
+    .success {
+      color: #4caf50;
+      margin-top: 14px;
+      font-size: 14px;
+    }
+
+    .loading {
+      display: flex;
+      justify-content: center;
+      margin-top: 12px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .login-wrapper {
+    margin: 20px;
+  }
+
+  mat-card {
+    padding: 20px;
+  }
+}
+
+::ng-deep .success-snackbar {
+  background-color: #4caf50;
+  color: #fff;
+}

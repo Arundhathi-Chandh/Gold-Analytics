@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "date": "2024-04-10",
+    "grams": 5,
+    "pricePerGram": 5600,
+    "totalPrice": 28000
+  },
+  {
+    "id": 2,
+    "date": "2024-06-15",
+    "grams": 10,
+    "pricePerGram": 5900,
+    "totalPrice": 59000
+  }
+]

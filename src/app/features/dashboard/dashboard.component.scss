@@ -1,0 +1,46 @@
+.dashboard-wrapper {
+    width: 80%;
+    margin: 30px auto;
+
+    .chart {
+        width: 100%;
+        height: 400px;
+        display: block !important;
+        margin-bottom: 40px;
+    }
+
+    .summary-cards {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+
+        .card {
+            flex: 1 1 30%;
+            background-color: #1e1e1e;
+            color: #f0f0f0;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            text-align: center;
+
+            h3 {
+                margin-bottom: 10px;
+                font-size: 18px;
+            }
+
+            p {
+                font-size: 20px;
+                font-weight: bold;
+
+                &.positive {
+                    color: #4caf50;
+                }
+
+                &.negative {
+                    color: #f44336;
+                }
+            }
+        }
+    }
+}

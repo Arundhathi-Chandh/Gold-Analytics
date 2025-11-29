@@ -1,0 +1,55 @@
+.main-toolbar {
+  background-color: #1e1e1e;
+  color: #f0f0f0;
+  display: flex;
+  flex-wrap: wrap;
+
+  .logo {
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffd700;
+  }
+
+  .spacer {
+    flex: 1 1 auto;
+  }
+
+  .toolbar-link {
+    color: #f0f0f0;
+    text-decoration: none;
+    margin-right: 10px;
+
+    &:hover {
+      color: #ffd700;
+    }
+  }
+
+  .login-icon {
+    display: flex;
+    align-items: center;
+    color: #f0f0f0;
+
+    .login-text {
+      margin-left: 4px;
+    }
+
+    &:hover {
+      color: #ffd700;
+    }
+  }
+
+  // ✅ Responsive layout for small screens
+  @media (max-width: 600px) {
+    flex-direction: column;
+    align-items: flex-start;
+
+    .toolbar-link {
+      margin: 4px 0;
+    }
+
+    button,
+    a[mat-icon-button] {
+      margin-top: 4px;
+    }
+  }
+}
